@@ -30,6 +30,9 @@ h3{font-size:16px;margin-bottom:6px}
 p{max-width:72ch}
 .lede{color:var(--muted);margin:10px 0 0}
 .note{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;display:inline-block}
+.after{background:var(--panel);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:14px 18px;margin-top:18px}
+.after p{margin:0 0 8px}
+.after p:last-child{margin:0}
 .top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px}
 .lab{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;margin-top:16px}
 @media(max-width:860px){.lab{grid-template-columns:1fr}}
@@ -218,6 +221,22 @@ footer a{color:inherit}
     <button id="pick-reveal" style="margin-top:4px">Sonucu göster</button>
   </div>
 </div>
+</div>
+
+<div class="after">
+<p><strong>Sonrası: bu kural ikinci bir hedefte sınandı, ve olduğu gibi taşınmadı.</strong>
+HSP90 üzerinde sekiz yapıyla aynı deney kuruldu. Benzerlik ile docking hatası arasındaki
+korelasyon taşındı (ρ = −0,83, buradaki −0,69'dan güçlü) ve arkasındaki sterik mekanizma da
+taşındı (ρ = +0,80, burada +0,85). <strong>Taşınmayan şey temiz ayrım oldu:</strong>
+benzerliği 0,359 olan bir yapı başarısız, 0,333 olan bir yapı başarılı — üstelik bu terslik,
+bu çalışmada hiç yapı bulunmayan 0,24–0,46 bandının tam içinde.</p>
+<p>Sebebi öğretici. SIRT2'de ligandın şekillendirdiği şey bir protein yan zinciri; HSP90'da
+düzenli bir su ağı — ve molekülün tamamına bakan bir fingerprint, o suları yeniden düzenleyen
+kısmın tam da farklı olan kısım olduğunu bilemiyor. Yani bu sayfanın gösterdiği şey
+sanıldığından dar: <strong>ligand benzerliği, doğru pozun o yapıda fiziksel olarak var olup
+olmadığını öngörüyor; ligandın hangi özelliğinin cebi şekillendirdiğini söylemiyor.</strong></p>
+<p>Tam test: <a href="https://github.com/officeofalper/hsp90-docking">hsp90-docking</a> —
+kurala güvenmeden önce okunmalı.</p>
 </div>
 </section>
 
