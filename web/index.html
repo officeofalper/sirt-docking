@@ -224,19 +224,22 @@ footer a{color:inherit}
 </div>
 
 <div class="after">
-<p><strong>Sonrası: bu kural ikinci bir hedefte sınandı, ve olduğu gibi taşınmadı.</strong>
-HSP90 üzerinde sekiz yapıyla aynı deney kuruldu. Benzerlik ile docking hatası arasındaki
-korelasyon taşındı (ρ = −0,83, buradaki −0,69'dan güçlü) ve arkasındaki sterik mekanizma da
-taşındı (ρ = +0,80, burada +0,85). <strong>Taşınmayan şey temiz ayrım oldu:</strong>
-benzerliği 0,359 olan bir yapı başarısız, 0,333 olan bir yapı başarılı — üstelik bu terslik,
-bu çalışmada hiç yapı bulunmayan 0,24–0,46 bandının tam içinde.</p>
-<p>Sebebi öğretici. SIRT2'de ligandın şekillendirdiği şey bir protein yan zinciri; HSP90'da
-düzenli bir su ağı — ve molekülün tamamına bakan bir fingerprint, o suları yeniden düzenleyen
-kısmın tam da farklı olan kısım olduğunu bilemiyor. Yani bu sayfanın gösterdiği şey
-sanıldığından dar: <strong>ligand benzerliği, doğru pozun o yapıda fiziksel olarak var olup
-olmadığını öngörüyor; ligandın hangi özelliğinin cebi şekillendirdiğini söylemiyor.</strong></p>
-<p>Tam test: <a href="https://github.com/officeofalper/hsp90-docking">hsp90-docking</a> —
-kurala güvenmeden önce okunmalı.</p>
+<p><strong>Sonrası: bu kural ikinci bir hedefte sınandı, ve o hedef ona destek vermiyor.</strong>
+HSP90 üzerindeki ilk sonuç doğrulama gibi görünmüştü — benzerlik ile docking hatası
+arasında ρ = −0,83, buradaki −0,69'dan güçlü. Değilmiş. O testte her alıcı kendi
+kristalografik sularını taşıyordu, ve su konumları yapının çözüldüğü liganda göre
+rafine ediliyor. Sekiz yapının hepsine <em>aynı</em> su ağı verilince, ya da su tamamen
+kaldırılınca, korelasyon kayboluyor (ρ = −0,19 ve −0,63, ikisi de anlamsız) ve doğru
+poz bulan yapı sayısı üçten yediye çıkıyor.</p>
+<p>Yani HSP90'da ligand benzerliği cebin şeklini değil, <strong>hangi kristalografın hangi
+suları modellediğini</strong> ölçüyormuş.</p>
+<p>Bu, buradaki sonucu yanlışlamıyor: SIRT2'deki başarısızlıklar HSP90'dakilerin olmadığı
+biçimde sterik — cep kapalı ve apo yapılarda ligandın 29 atomundan 26–27'si proteinle
+çakışıyor. Ama şu anlama geliyor: <strong>bu kural bir kez, türetildiği hedefte sınandı,
+başka hiçbir yerde değil.</strong> Başka yerde tekrarlama girişimi kendi kontrolleri
+altında dağıldı.</p>
+<p>Tam hikâye: <a href="https://github.com/officeofalper/hsp90-docking">hsp90-docking</a>,
+Bölüm 4.6.</p>
 </div>
 </section>
 
