@@ -1,0 +1,70 @@
+{
+ "sirreal2_4RMH": {
+  "reported": 0.72,
+  "runs": [
+   {
+    "seed": 1,
+    "score": -12.2,
+    "rmsd": 0.37
+   },
+   {
+    "seed": 2,
+    "score": -12.2,
+    "rmsd": 0.35
+   },
+   {
+    "seed": 3,
+    "score": -12.16,
+    "rmsd": 0.32
+   },
+   {
+    "seed": 4,
+    "score": -12.2,
+    "rmsd": 0.32
+   },
+   {
+    "seed": 5,
+    "score": -12.17,
+    "rmsd": 0.37
+   }
+  ],
+  "median": 0.35,
+  "min": 0.32,
+  "max": 0.37,
+  "all_pass": true
+ },
+ "imatinib_1IEP": {
+  "reported": 0.36,
+  "runs": [
+   {
+    "seed": 1,
+    "score": -13.21,
+    "rmsd": 0.37
+   },
+   {
+    "seed": 2,
+    "score": -13.3,
+    "rmsd": 0.36
+   },
+   {
+    "seed": 3,
+    "score": -13.2,
+    "rmsd": 0.34
+   },
+   {
+    "seed": 4,
+    "score": -13.21,
+    "rmsd": 0.37
+   },
+   {
+    "seed": 5,
+    "score": -13.21,
+    "rmsd": 0.36
+   }
+  ],
+  "median": 0.36,
+  "min": 0.34,
+  "max": 0.37,
+  "all_pass": true
+ }
+}

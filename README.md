@@ -81,6 +81,15 @@ Two independent checks, both run before any result below was trusted:
 1. Vina's own bundled example (imatinib into 1IEP) re-docks to **0.36 Å**.
 2. This repository's own module, re-docking SirReal2 into 4RMH from a regenerated conformer, reaches **0.72 Å** on the first attempt.
 
+Both were reported from a single run. They have since been repeated over five seeds each (`validate_seeds.py`), because the companion project found that a single-run control of exactly this kind had been an outlier (Section 4.6 of [hsp90-docking](https://github.com/officeofalper/hsp90-docking)). Both hold:
+
+| check | reported | five seeds | median |
+|---|---|---|---|
+| imatinib → 1IEP | 0.36 Å | 0.34 – 0.37 Å | 0.36 Å |
+| SirReal2 → 4RMH | 0.72 Å | 0.32 – 0.37 Å | 0.35 Å |
+
+The second is **better** than the figure it was reported at, not worse: 0.72 Å was one draw from a distribution that sits around 0.35 Å. Neither check was seed-sensitive. Note for anyone re-running the first: the ligand must be the prepared one, with its hydrogens and its protonated piperazine. A conformer regenerated from the bare `HETATM` record of 1IEP has neither, and it docks to 12 Å at −9.2 kcal/mol instead — the pose is still found, but ranked below a spurious one.
+
 ---
 
 ## 3. Results
@@ -250,7 +259,7 @@ The ranges overlap completely and **the single best score in the entire study be
 - **Clash count is measured using the answer.** It is computed against the SirReal2 crystal pose, so it measures *openness to this ligand* and cannot be computed prospectively. Section 3.7 is the response to that objection: ligand similarity is a stand-in that needs nothing but the two molecules. It is a weaker descriptor — it says nothing about pockets directly — and this project validated it on one target only. It has since been tried on a second one; the bullet below on generalisation says what that changed.
 - **5MAT and 9FDR may have been opened by their own ligands.** 9FDR is ligand-free as deposited, but the crystals were obtained by adapting the protein to a different compound. Neither structure is a clean sample of "what the unbound enzyme does on its own".
 - **Similarity and provenance are confounded.** Four of the five high-similarity structures come from the same laboratory and the same series of papers, so they may share crystallisation conditions and refinement practice as well as chemistry. A chemically similar ligand and a procedurally similar structure cannot be separated here.
-- **Several figures in this file are single runs.** The seed sweep covers the docking runs, but the `score_only` crystal-pose energies and the validation numbers of Section 2 were each measured once. The companion project found one such single-run control there to be an outlier that had set its entire protocol ([hsp90-docking](https://github.com/officeofalper/hsp90-docking), Section 4.6). Nothing in this file is known to be wrong for that reason. Nothing has been re-run to check either.
+- **The single-run figures have now been checked, and they hold.** An earlier version of this bullet said that several figures here rested on one run each and that none had been repeated. Both halves of that were wrong. The `score_only` crystal-pose energies are not single runs in any meaningful sense: `score_only` performs no search and takes no seed, so it is deterministic — three identical invocations return the same number to three decimals. The two validation figures of Section 2 genuinely were single runs, and they have since been repeated over five seeds each; both hold, and one is better than reported (Section 2). What prompted the check stands: the companion project found a single-run control there that was an outlier and had set its entire protocol ([hsp90-docking](https://github.com/officeofalper/hsp90-docking), Section 4.6).
 - **The rule was derived on an extreme case and does not generalise as stated.** SIRT2 was chosen because its induced fit is dramatic. Every failure on the similarity axis is steric — the correct pose overlaps the protein by 6 to 9 of the ligand's 29 heavy atoms, at `score_only` energies of +24 to +57 kcal/mol — and the apo structures of Section 3.4 are more extreme still, at 26 and 27 atoms. On [HSP90](https://github.com/officeofalper/hsp90-docking) the same axis appeared to reproduce and then dissolved once the water network was held constant (Section 4.6 there), so the one attempt to generalise this rule failed. The protocol did not transfer either, and the control that appeared to show that turned out to be a single unlucky run.
 - **The site is given.** The box is centred on the known ligand. Blind docking, where the site must also be found, is a harder and separate problem.
 - **Cofactors are removed from every receptor.** This isolates protein conformation, but it is not how one would dock for a real prediction: SIRT2's pocket forms at an interface where NAD⁺ sits, and a realistic setup would keep it.
