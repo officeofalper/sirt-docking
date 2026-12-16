@@ -64,7 +64,7 @@ Every structure is superposed onto 4RMH by Cα Kabsch alignment, then reduced to
 
 Versions 1 and 2 used the first five; version 3 added 5MAT and 9FDR; version 4 added the last five, chosen to span the similarity range. **T** is the Tanimoto similarity of the bound ligand to SirReal2 (Morgan fingerprints, radius 2, 1024 bits — the same settings as the companion [binding-affinity-leakage](https://github.com/officeofalper/binding-affinity-leakage) project).
 
-9FDT is deposited only as mmCIF; it is converted to PDB with `gemmi` before use. Every one of these ligands was checked to sit in the same site before being used: after superposition each one's heavy atoms lie entirely inside the docking box, with centroids 0.4–2.8 Å from the SirReal2 crystal pose.
+9FDT is deposited only as mmCIF; it is converted to PDB with `gemmi` before use. Every **pocket-shaping** ligand — the ones the similarity axis of Section 3.7 is built on — was checked to sit in the same site before being used: after superposition each one's heavy atoms lie entirely inside the docking box, with centroids 0.4–2.8 Å from the SirReal2 crystal pose. 3ZGV's ADP-ribose is the deliberate exception: it binds the NAD⁺ site, 12.9 Å away, and only 19 of its 36 heavy atoms fall inside the box. That is the point of including it — it is a structure whose pocket was shaped by something that does not occupy the selectivity pocket at all.
 
 One docking box serves every receptor: centred on the crystal ligand, padded by 8 Å. This tells the program **where** the site is, which is the normal assumption in re-docking studies; it does not tell it the pose.
 
@@ -135,7 +135,7 @@ Exhaustiveness is the number of independent Monte-Carlo runs Vina performs. Rais
 | 1J8F (apo) | 11.13 Å | 11.13 Å | 11.22 Å | 11.20 Å | 0% throughout |
 | 3ZGO (apo) | 8.45 Å | 8.45 Å | 8.38 Å | 8.38 Å | 0% throughout |
 
-Eight times the search, **7.5× the compute**, and the apo results move by 0.07 Å — within run-to-run noise. Meanwhile the holo structure is already perfect at exhaustiveness 8, half the default.
+Eight times the search, **7.5× the compute**, and the apo results move by 0.07 Å — within run-to-run noise. Meanwhile the holo structure is already perfect at exhaustiveness 8, which is Vina's own default — the extra effort was never what separated them.
 
 Put the two levers side by side (Figure 6):
 
@@ -201,13 +201,13 @@ In the first five structures, *is a ligand bound?* and *is the pocket open?* alw
 
 **1. The prediction was wrong, and that is the useful part.** I expected both new structures to succeed. Neither reaches 2 Å. An open pocket is **not sufficient** — it has to be open in roughly the right shape. 5MAT's pocket was shaped by 7KJ, and 9FDR's by yet another molecule during soaking, so neither accommodates the exact SirReal2 pose (7–9 clashing atoms, against 0 for the SirReal2-bound crystals).
 
-**2. But the 2×2 question is answered.** Ordering the seven structures by how open the pocket is reproduces the docking outcome; ordering them by whether a ligand is bound does not. Across the seven, Spearman ρ = **+0.77** (p = 0.04) for clash count against RMSD, and **−0.29** (p = 0.53) for ligand presence. With n = 7 these are a direction, not a proof — but the single clearest comparison needs no statistics: **ligand-free 9FDR reaches 3.48 Å while ligand-bound 5MAT reaches 9.67 Å**, and 9FDR beats the closed apo structures by nearly 8 Å. So the claim moves from the wrong *apo structures fail* to the supported *closed-pocket structures fail, whether or not a ligand is bound.*
+**2. But the 2×2 question is answered.** Ordering the seven structures by how open the pocket is reproduces the docking outcome; ordering them by whether a ligand is bound does not. Across the seven, Spearman ρ = **+0.77** (p = 0.04) for clash count against RMSD, and **−0.29** (p = 0.53) for ligand presence. With n = 7 these are a direction, not a proof — but the single clearest comparison needs no statistics: **ligand-free 9FDR reaches 3.48 Å while ligand-bound 5MAT reaches 9.67 Å**, and 9FDR beats 1J8F by nearly 8 Å and 3ZGO by nearly 5 Å. So the claim moves from the wrong *apo structures fail* to the supported *closed-pocket structures fail, whether or not a ligand is bound.*
 
 **3. The most alarming result in the whole repository.** 5MAT produces **the best score of any receptor tested** — −12.45 kcal/mol, better than the correct receptor's −12.19 — while being 9.67 Å wrong. Section 3.1 reported that the score falls by only 3.5 kcal/mol when the receptor is wrong, which is not enough to warn you. This is worse: with a plausibly-open but wrongly-shaped pocket, **the score goes up**. The most dangerous receptor is not the obviously closed one; it is the one that looks right. Whether a more physical energy function repairs this is tested in [mmgbsa-rescoring](https://github.com/officeofalper/mmgbsa-rescoring): MM-GBSA re-ranks 4RMH above 5MAT, but by less than the spread across five poses of the same receptor, so the repair is not established.
 
 **The failure mode also changes.** In a closed pocket the correct pose is not in the search space at all. In 5MAT it is reachable — one of its nine modes lands at 3.33 Å — but the scoring function ranks a wrong pose above it. Closed pocket is a search-space problem; open-but-wrong-shape is a scoring problem.
 
-**An alternative explanation, ruled out.** 5MAT superposes onto 4RMH less well than the others (1.61 Å Cα RMSD, against 0.53 Å for 9FDR), so its pocket might simply have fallen outside the shared docking box. It has not: after superposition 5MAT's own ligand 7KJ sits **1.29 Å** from the centre of the SirReal2 crystal pose, with all 36 of its heavy atoms inside the box and a median nearest-atom distance of 1.82 Å to the SirReal2 pose. The box is over the right site; the failure is real.
+**An alternative explanation, ruled out.** 5MAT superposes onto 4RMH less well than 9FDR and the SirReal2-bound crystals (1.61 Å Cα RMSD, against 0.53 Å for 9FDR and 1.17 Å for 4RMG; the apo and ADP-ribose structures are further still, at 2.13–2.84 Å), so its pocket might simply have fallen outside the shared docking box. It has not: after superposition 5MAT's own ligand 7KJ sits **1.29 Å** from the centre of the SirReal2 crystal pose, with all 36 of its heavy atoms inside the box and a median nearest-atom distance of 1.82 Å to the SirReal2 pose. The box is over the right site; the failure is real.
 
 ---
 
@@ -228,7 +228,7 @@ The candidate: **the chemical similarity of the ligand that shaped the pocket**.
 | **9FDT** | small pyrazole fragment | 0.194 | 6 / 29 | −10.82 | 8.91 Å | 0% |
 | **5Y0Z** | NPD11033, unrelated | 0.120 | 7 / 29 | −10.48 | 8.46 Å | 0% |
 
-**The separation is clean, and it is a cliff rather than a slope.** Every structure at T ≥ 0.46 succeeds — all five, with zero clashing atoms and a median RMSD under 0.6 Å. Every structure at T ≤ 0.24 fails — all three, with 6 to 9 clashing atoms and the pose 8 to 10 Å away. There is no intermediate case in this set.
+**The separation is clean, and it is a cliff rather than a slope.** Every structure at T ≥ 0.46 succeeds — all five at the median seed, with zero clashing atoms and a median RMSD across the five of 0.52 Å. (4RMG is the one that is not unanimous: it succeeds in three runs of five, as Section 3.1 reports.) Every structure at T ≤ 0.24 fails — all three, with 6 to 9 clashing atoms and the pose 8 to 10 Å away. There is no intermediate case in this set.
 
 **The prediction was wrong where it mattered least and right where it mattered most.** Before running it I predicted 5DY4 would succeed, 5DY5 and 5YQL would be borderline, and the three low-similarity structures would fail. The failures came out as predicted, but 5DY5 (T = 0.56) and 5YQL (T = 0.46) both succeeded at 100%, with poses tighter than 4RMG's — the second crystal of SirReal2 itself. So the usable threshold is more permissive than I expected: a ligand sharing only the head group was enough.
 
