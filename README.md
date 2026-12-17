@@ -116,12 +116,14 @@ Two things matter more than the failure itself.
 
 Pocket residues are defined geometrically: every residue with an atom within 5 Å of the crystal ligand. That gives 22 residues, among them Ile93, Ala135, Leu138, Tyr139, Pro140, Phe143, Phe190 and Leu206 — which is, without being told, the selectivity-pocket lining that Rumpf et al. (2015) describe.
 
-| Receptor | Whole protein | Pocket | Largest movers |
+| Receptor | Whole protein (mean) | Pocket (mean) | Largest movers |
 |---|---|---|---|
 | 4RMG (holo) | 0.72 Å | 0.71 Å | 96, 104 |
 | 1J8F (apo) | 1.53 Å | **2.12 Å** | **140, 96, 139, 138** |
 | 3ZGO (apo) | 1.51 Å | **2.12 Å** | **140, 96, 139, 138** |
 | 3ZGV (ADPR) | 2.37 Å | 2.20 Å | 104, 206, 139 |
+
+Both columns are **mean** per-residue Cα displacement after superposition. The RMSD of the same fits is a different and larger number — RMSD weights the big movers more heavily — and that is what Section 3.6 quotes: 0.72 Å mean here is 1.17 Å RMSD there for 4RMG. Neither is wrong; they answer different questions, and this table asks where the protein moves rather than how well it superposes.
 
 In the apo structures the pocket moves **more than the protein as a whole** — the change is concentrated at the binding site, which is what induced fit means. Between the two holo structures it is not. Two independently solved apo crystals give the same mean shift to two decimal places and the same four largest movers, so this is a property of the unbound state, not of one crystal.
 
@@ -207,7 +209,7 @@ In the first five structures, *is a ligand bound?* and *is the pocket open?* alw
 
 **The failure mode also changes.** In a closed pocket the correct pose is not in the search space at all. In 5MAT it is reachable — one of its nine modes lands at 3.33 Å — but the scoring function ranks a wrong pose above it. Closed pocket is a search-space problem; open-but-wrong-shape is a scoring problem.
 
-**An alternative explanation, ruled out.** 5MAT superposes onto 4RMH less well than 9FDR and the SirReal2-bound crystals (1.61 Å Cα RMSD, against 0.53 Å for 9FDR and 1.17 Å for 4RMG; the apo and ADP-ribose structures are further still, at 2.13–2.84 Å), so its pocket might simply have fallen outside the shared docking box. It has not: after superposition 5MAT's own ligand 7KJ sits **1.29 Å** from the centre of the SirReal2 crystal pose, with all 36 of its heavy atoms inside the box and a median nearest-atom distance of 1.82 Å to the SirReal2 pose. The box is over the right site; the failure is real.
+**An alternative explanation, ruled out.** 5MAT superposes onto 4RMH less well than 9FDR and the SirReal2-bound crystals (1.61 Å Cα RMSD of the superposition, against 0.53 Å for 9FDR and 1.17 Å for 4RMG; the apo and ADP-ribose structures are further still, at 2.13–2.84 Å — these are RMSDs, so they are larger than the mean displacements tabulated in Section 3.2), so its pocket might simply have fallen outside the shared docking box. It has not: after superposition 5MAT's own ligand 7KJ sits **1.29 Å** from the centre of the SirReal2 crystal pose, with all 36 of its heavy atoms inside the box and a median nearest-atom distance of 1.82 Å to the SirReal2 pose. The box is over the right site; the failure is real.
 
 ---
 
