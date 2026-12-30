@@ -110,7 +110,7 @@ Two things matter more than the failure itself.
 
 **The score does not warn you.** From the structure where docking is essentially perfect to the one where it is 11 Å wrong, the score falls by 3.5 kcal/mol. −8.7 kcal/mol is a result most people would keep. In Figure 2B the holo structures show a funnel — better score, better pose — and for the apo structures that funnel is simply absent: every pose sits at 8–12 Å with a respectable score.
 
-**Even the same conformational state is not a guarantee.** 4RMG is the same protein with the same ligand bound, from a different crystal form, and it still fails one run in five.
+**Even the same conformational state is not a guarantee.** 4RMG is the same protein with the same ligand bound, from a different crystal form, and it still fails two runs in five — once by a margin, at 2.27 Å, and once outright, at 8.41 Å.
 
 ### 3.2 Where the protein moves
 
