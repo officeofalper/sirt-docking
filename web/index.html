@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Docking yanıldı mı, yoksa soru mu imkânsızdı?</title>
+<title>Did the docking fail, or was the question impossible?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -83,39 +83,38 @@ footer a{color:inherit}
 </style>
 </head>
 <body>
-
 <header class="band top">
 <div class="wrap">
 <div>
-<h1>Docking yanıldı mı, yoksa soru mu imkânsızdı?</h1>
-<p class="lede">SIRT2 enzimi ve SirReal2 inhibitörü. Aynı ligand, aynı program, aynı ayarlar — değişen tek şey, proteinin hangi kristal yapısını verdiğiniz. Dört deneyi kendiniz çalıştırın.</p>
+<h1>Did the docking fail, or was the question impossible?</h1>
+<p class="lede">The SIRT2 enzyme and the SirReal2 inhibitor. Same ligand, same program, same settings — the only thing that changes is which crystal structure of the protein you hand it. Run the four experiments yourself.</p>
 </div>
-<span class="note">Alper Öztürk · AutoDock Vina 1.2.5 · public PDB yapıları</span>
+<span class="note">Alper Öztürk · AutoDock Vina 1.2.5 · public PDB structures</span>
 </div>
 </header>
 
 <!-- 1. ENSEMBLE ------------------------------------------------------ -->
 <section class="band">
 <div class="wrap">
-<h2>1. Ensemble docking: kutuya ne koyduğunuz kadar iyi</h2>
-<p>Induced fit'e karşı standart çare: tek bir yapı yerine birkaç konformasyona dockla, en iyi skoru al. Hangi yapıları kutuya koyacağınızı siz seçin.</p>
+<h2>1. Ensemble docking: only as good as what you put in the box</h2>
+<p>The standard remedy for induced fit: dock against several conformations instead of one and take the best score. You choose which structures go in the box.</p>
 <div class="lab">
   <div class="stage">
     <div class="stats" id="ens-stats"></div>
     <p class="verdict" id="ens-verdict"></p>
     <div id="ens-flag"></div>
-    <table id="ens-table"><thead><tr><th>Yapı</th><th>Durum</th><th class="n">Skor</th><th class="n">Poz RMSD</th></tr></thead><tbody></tbody></table>
+    <table id="ens-table"><thead><tr><th>Structure</th><th>State</th><th class="n">Score</th><th class="n">Pose RMSD</th></tr></thead><tbody></tbody></table>
   </div>
   <div class="ctrl">
-    <div class="grp">Ensemble'a dahil et</div>
+    <div class="grp">Include in the ensemble</div>
     <div id="ens-boxes"></div>
-    <div class="grp">Hazır kurgular</div>
+    <div class="grp">Ready-made sets</div>
     <div class="row">
-      <button data-preset="1J8F,3ZGO">2 kapalı apo</button>
-      <button data-preset="1J8F,3ZGO,9FDR">+ açık cepli apo</button>
+      <button data-preset="1J8F,3ZGO">2 closed apo</button>
+      <button data-preset="1J8F,3ZGO,9FDR">+ open-pocket apo</button>
       <button data-preset="1J8F,3ZGO,9FDR,5MAT">+ 5MAT</button>
     </div>
-    <div class="grp">Tohum</div>
+    <div class="grp">Seed</div>
     <div class="row" id="ens-seeds"></div>
   </div>
 </div>
@@ -125,8 +124,8 @@ footer a{color:inherit}
 <!-- 2. EXHAUSTIVENESS ------------------------------------------------ -->
 <section class="band">
 <div class="wrap">
-<h2>2. Daha çok arama yardım eder mi?</h2>
-<p>Kötü bir docking sonucu alınca akla gelen ilk çözüm: <code>exhaustiveness</code>'ı artır, yani programa daha çok bağımsız arama yaptır. Kaydırıcıyı çekin.</p>
+<h2>2. Does searching harder help?</h2>
+<p>The first thing anyone reaches for after a bad docking result: raise <code>exhaustiveness</code>, which makes the program run more independent searches. Drag the slider.</p>
 <div class="lab">
   <div class="stage">
     <div class="fig"><canvas id="sweep-c"></canvas></div>
@@ -137,10 +136,10 @@ footer a{color:inherit}
     <div class="grp sl">
       <label for="exh">Exhaustiveness <output id="exh-out">16</output></label>
       <input type="range" id="exh" min="0" max="3" step="1" value="1">
-      <small>8 · 16 · 32 · 64 &nbsp;(Vina varsayılanı: 8)</small>
+      <small>8 · 16 · 32 · 64 &nbsp;(Vina's default: 8)</small>
     </div>
-    <div class="grp">Karşılaştırma</div>
-    <p style="font-size:14px;color:var(--muted);margin:0">Her nokta tek bir koşu (3 tohum). Kesikli çizgi 2 Å başarı eşiği.</p>
+    <div class="grp">What you are seeing</div>
+    <p style="font-size:14px;color:var(--muted);margin:0">Each point is one run (3 seeds). The dashed line is the 2 Å success threshold.</p>
   </div>
 </div>
 </div>
@@ -149,22 +148,22 @@ footer a{color:inherit}
 <!-- 3. POCKET FIT ---------------------------------------------------- -->
 <section class="band">
 <div class="wrap">
-<h2>3. Doğru cevap o yapıya sığıyor mu?</h2>
-<p>“Docking başarısız oldu” demeden önce sorulması gereken soru. Bilinen doğru pozu — kristal pozunu — her yapıya olduğu gibi yerleştirip ligandın 29 ağır atomunun proteine ne kadar girdiğine bakıyoruz. Hiç arama yok.</p>
+<h2>3. Does the right answer even fit in that structure?</h2>
+<p>The question to ask before saying "the docking failed". We place the known correct pose — the crystal pose — into each structure exactly as it is, and look at how far each of the ligand's 29 heavy atoms sinks into the protein. No search at all.</p>
 <div class="lab">
   <div class="stage">
     <div class="stats" id="fit-stats"></div>
-    <h3 style="margin-top:14px">Ligandın 29 ağır atomu, her biri proteine en yakın mesafesine göre</h3>
+    <h3 style="margin-top:14px">The ligand's 29 heavy atoms, each by its closest approach to the protein</h3>
     <div class="atoms" id="fit-atoms"></div>
     <div class="key">
-      <span><i style="background:var(--other)"></i>&gt; 3,0 Å — normal temas</span>
-      <span><i style="background:var(--apo)"></i>2,5–3,0 Å — sıkışık</span>
-      <span><i style="background:var(--warn)"></i>&lt; 2,5 Å — çakışma</span>
+      <span><i style="background:var(--other)"></i>&gt; 3.0 Å — ordinary contact</span>
+      <span><i style="background:var(--apo)"></i>2.5–3.0 Å — tight</span>
+      <span><i style="background:var(--warn)"></i>&lt; 2.5 Å — clash</span>
     </div>
     <p class="verdict" id="fit-verdict"></p>
   </div>
   <div class="ctrl">
-    <div class="grp">Yapıyı seç</div>
+    <div class="grp">Choose a structure</div>
     <div id="fit-btns" style="display:flex;flex-direction:column;gap:8px"></div>
   </div>
 </div>
@@ -174,16 +173,16 @@ footer a{color:inherit}
 <!-- 4. THE SCORE TRAP ------------------------------------------------ -->
 <section class="band">
 <div class="wrap">
-<h2>4. Skor size yanlış olduğunu söylüyor mu?</h2>
-<p>Gerçek bir projede RMSD'yi bilemezsiniz — elinizde sadece skor ve poz vardır. Her yapı için 45 pozun hepsi: yatay eksen doğruluk, dikey eksen skor. Doğru alıcıda bir huni görürsünüz: iyi skor, doğru poz. Yanlış alıcıda huni yok.</p>
+<h2>4. Does the score tell you it is wrong?</h2>
+<p>In a real project you cannot know the RMSD — all you have is the score and the pose. Here are all 45 poses for each structure: accuracy on the horizontal axis, score on the vertical. In the correct receptor you see a funnel: good score, correct pose. In a wrong receptor there is no funnel.</p>
 <div class="lab">
   <div class="stage">
     <div class="fig" style="height:360px"><canvas id="funnel-c"></canvas></div>
   </div>
   <div class="ctrl">
-    <div class="grp">Gösterilen yapılar</div>
+    <div class="grp">Structures shown</div>
     <div id="funnel-btns" style="display:flex;flex-direction:column;gap:8px"></div>
-    <div class="grp">Okuma</div>
+    <div class="grp">Reading</div>
     <p style="font-size:14px;color:var(--muted);margin:0" id="funnel-read"></p>
   </div>
 </div>
@@ -193,11 +192,11 @@ footer a{color:inherit}
 <!-- 5. THE 2x2 -------------------------------------------------------- -->
 <section class="band">
 <div class="wrap">
-<h2>5. Peki cebin açık olması yetiyor mu?</h2>
-<p>İlk beş yapıda iki şey hep birlikte hareket ediyordu: <em>ligand bağlı mı</em> ve <em>cep açık mı</em>. Yedi yapı daha bu düğümü çözüyor. <strong>5MAT</strong>'ta tamamen farklı bir kimyasal sınıftan bir inhibitör aynı cebi açmış; <strong>9FDR</strong>'de hiç ligand yok ama cep açık olarak depolanmış. Tabloyu çakışan atom sayısına göre sıralı oku — aşağıdan yukarı doğru cep gittikçe açılıyor.</p>
+<h2>5. So is an open pocket enough?</h2>
+<p>In the first five structures two things always moved together: <em>is a ligand bound</em> and <em>is the pocket open</em>. Seven further structures untie that knot. In <strong>5MAT</strong> an inhibitor from an entirely different chemical class has opened the same pocket; in <strong>9FDR</strong> there is no ligand at all and yet the pocket is deposited open. Read the table in order of clashing atoms — the pocket opens as you go up.</p>
 <div class="stage">
-  <table id="two-by-two"><thead><tr><th>Yapı</th><th>Cep</th><th>Kristalde ligand</th>
-  <th class="n">Çakışan atom</th><th class="n">Skor</th><th class="n">Docking RMSD</th></tr></thead><tbody></tbody></table>
+  <table id="two-by-two"><thead><tr><th>Structure</th><th>Pocket</th><th>Ligand in the crystal</th>
+  <th class="n">Clashing atoms</th><th class="n">Score</th><th class="n">Docking RMSD</th></tr></thead><tbody></tbody></table>
   <p class="verdict" id="tbt-verdict"></p>
 </div>
 </div>
@@ -206,9 +205,9 @@ footer a{color:inherit}
 <!-- 6. PICK A RECEPTOR ------------------------------------------------ -->
 <section class="band">
 <div class="wrap">
-<h2>6. Hangi yapıyı seçerdin?</h2>
-<p>Bölüm 5 cebin açık olmasının yetmediğini gösterdi. Ama o ölçü — doğru pozun kaç atomunun proteine girdiği — <strong>doğru pozu gerektiriyor</strong>, yani gerçek bir projede hesaplanamıyor. Peki docking'den <em>önce</em> bilinebilen bir şey var mı?</p>
-<p>Aşağıda sekiz yapı var ve sadece <strong>önceden bilebileceğin şeyler</strong> gösteriliyor: çözünürlük, kristalde bağlı ligand, ve o ligandın SirReal2'ye Tanimoto benzerliği. Birini seç, sonra sonucu aç.</p>
+<h2>6. Which structure would you have picked?</h2>
+<p>Section 5 showed that an open pocket is not enough. But that measure — how many atoms of the correct pose sink into the protein — <strong>requires the correct pose</strong>, so it cannot be computed in a real project. Is there anything knowable <em>before</em> docking?</p>
+<p>Below are eight structures, showing only <strong>what you could know in advance</strong>: resolution, the ligand bound in the crystal, and that ligand's Tanimoto similarity to SirReal2. Pick one, then reveal the result.</p>
 <div class="lab">
   <div class="stage">
     <div class="fig" style="height:300px"><canvas id="pick-c"></canvas></div>
@@ -216,38 +215,36 @@ footer a{color:inherit}
     <p class="verdict" id="pick-verdict"></p>
   </div>
   <div class="ctrl">
-    <div class="grp">Alıcını seç</div>
+    <div class="grp">Choose your receptor</div>
     <div id="pick-list" style="display:flex;flex-direction:column;gap:7px"></div>
-    <button id="pick-reveal" style="margin-top:4px">Sonucu göster</button>
+    <button id="pick-reveal" style="margin-top:4px">Reveal the result</button>
   </div>
 </div>
 </div>
 
 <div class="after">
-<p><strong>Sonrası: bu kural ikinci bir hedefte sınandı, ve o hedef ona destek vermiyor.</strong>
-HSP90 üzerindeki ilk sonuç doğrulama gibi görünmüştü — benzerlik ile docking hatası
-arasında ρ = −0,83, buradaki −0,69'dan güçlü. Değilmiş. O testte her alıcı kendi
-kristalografik sularını taşıyordu, ve su konumları yapının çözüldüğü liganda göre
-rafine ediliyor. Sekiz yapının hepsine <em>aynı</em> su ağı verilince, ya da su tamamen
-kaldırılınca, korelasyon kayboluyor (ρ = −0,19 ve −0,63, ikisi de anlamsız) ve doğru
-poz bulan yapı sayısı üçten yediye çıkıyor.</p>
-<p>Yani HSP90'da ligand benzerliği cebin şeklini değil, <strong>hangi kristalografın hangi
-suları modellediğini</strong> ölçüyormuş.</p>
-<p>Bu, buradaki sonucu yanlışlamıyor: SIRT2'deki başarısızlıklar HSP90'dakilerin olmadığı
-biçimde sterik — cep kapalı ve apo yapılarda ligandın 29 atomundan 26–27'si proteinle
-çakışıyor. Ama şu anlama geliyor: <strong>bu kural bir kez, türetildiği hedefte sınandı,
-başka hiçbir yerde değil.</strong> Başka yerde tekrarlama girişimi kendi kontrolleri
-altında dağıldı.</p>
-<p>Tam hikâye: <a href="https://github.com/officeofalper/hsp90-docking">hsp90-docking</a>,
-Bölüm 4.6.</p>
+<p><strong>What came next: this rule was tested on a second target, and that target does not support it.</strong>
+The first result on HSP90 looked like confirmation — ρ = −0.83 between similarity and docking
+error, stronger than the −0.69 here. It was not. In that test each receptor carried its own
+crystallographic waters, and water positions are refined against whichever ligand the structure
+was solved with. Give all eight structures the <em>same</em> water network, or remove water
+entirely, and the correlation disappears (ρ = −0.19 and −0.63, neither significant) while the
+number of structures finding the correct pose goes from three to seven.</p>
+<p>So on HSP90, ligand similarity was measuring not the shape of the pocket but <strong>which
+waters each crystallographer modelled</strong>.</p>
+<p>This does not falsify the result here: the failures on SIRT2 are steric in a way HSP90's were
+not — in the closed-pocket apo structures 26–27 of the ligand's 29 atoms clash with the protein.
+But it does mean this: <strong>the rule has been tested once, on the target it was derived from,
+and nowhere else.</strong> The attempt to reproduce it elsewhere dissolved under its own controls.</p>
+<p>The full story: <a href="https://github.com/officeofalper/hsp90-docking">hsp90-docking</a>,
+Section 4.6.</p>
 </div>
 </section>
 
 <footer class="band"><div class="wrap">
-<p><strong>Bu bir yöntem alıştırması, yeni bir bilimsel bulgu değil.</strong> Yapılar, yazılım ve induced-fit olgusu başkalarının işi. SIRT2'nin bu davranışını yapıları çözen kristalograflar tanımladı: Rumpf ve ark. (2015), <em>Nature Communications</em> 6:6263, <a href="https://doi.org/10.1038/ncomms7263">doi:10.1038/ncomms7263</a>. Deney tasarımı, ölçümler ve yorum bana ait.</p>
-<p>İlgili makale: Öztürk, A. (2026). AI-Assisted Drug Discovery: Predicting Protein–Ligand Interactions and Identifying Candidate Therapeutic Molecules. <em>Next Frontier For Life Sciences and AI</em>, 10(1). <a href="https://doi.org/10.62802/nflsai.110">doi:10.62802/nflsai.110</a></p>
+<p><strong>This is a methods exercise, not a new scientific finding.</strong> The structures, the software and the induced-fit phenomenon are other people's work. This behaviour of SIRT2 was described by the crystallographers who solved the structures: Rumpf et al. (2015), <em>Nature Communications</em> 6:6263, <a href="https://doi.org/10.1038/ncomms7263">doi:10.1038/ncomms7263</a>. The experimental design, the measurements and the interpretation are mine.</p>
+<p>Related paper: Öztürk, A. (2026). AI-Assisted Drug Discovery: Predicting Protein–Ligand Interactions and Identifying Candidate Therapeutic Molecules. <em>Next Frontier For Life Sciences and AI</em>, 10(1). <a href="https://doi.org/10.62802/nflsai.110">doi:10.62802/nflsai.110</a></p>
 </div></footer>
-
 <script src="data.js"></script>
 <script>
 const PIDS=Object.keys(META), COL={holo:'--holo',apo:'--apo',other:'--other',
@@ -258,7 +255,7 @@ const probe=document.createElement('span');
 probe.style.cssText='position:absolute;visibility:hidden';
 document.body.appendChild(probe);
 const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color;};
-const fmt=(x,n=2)=>x.toFixed(n).replace('.',',');
+const fmt=(x,n=2)=>x.toFixed(n);
 
 /* ---------- 1. ensemble ---------- */
 let ensPick=new Set(['1J8F']), ensSeed=1;
@@ -266,7 +263,7 @@ const boxes=document.getElementById('ens-boxes');
 boxes.innerHTML=PIDS.map(p=>{const m=META[p];return `<label class="chk">
 <input type="checkbox" value="${p}" ${ensPick.has(p)?'checked':''}>
 <span><span class="t">${p}<span class="pill p-${m.kind}">${m.kind}</span></span>
-<span class="s">${m.res} Å · bağlı: ${m.bound}</span></span></label>`}).join('');
+<span class="s">${m.res} Å · bound: ${m.bound}</span></span></label>`}).join('');
 document.getElementById('ens-seeds').innerHTML=[1,2,3,4,5]
   .map(s=>`<button data-seed="${s}" aria-pressed="${s===1}">${s}</button>`).join('');
 
@@ -277,22 +274,22 @@ function ensemble(){
         fl=document.getElementById('ens-flag'),
         tb=document.querySelector('#ens-table tbody');
   if(!mem.length){st.innerHTML='';tb.innerHTML='';fl.innerHTML='';
-    vd.textContent='En az bir yapı seçin.';return;}
+    vd.textContent='Select at least one structure.';return;}
   // the user would pick the best-scoring member; an oracle would pick the best pose
   let best=null, oracle=Infinity;
   mem.forEach(p=>{const[sc,rm]=TOP[p][ensSeed];
     if(!best||sc<best.sc)best={p,sc,rm}; if(rm<oracle)oracle=rm;});
   const win=best.rm<SUCCESS;
   st.innerHTML=`
-   <div class="stat"><b>${mem.length}</b><span>yapı denendi</span></div>
-   <div class="stat"><b>${best.p}</b><span>skorun seçtiği</span></div>
+   <div class="stat"><b>${mem.length}</b><span>structures tried</span></div>
+   <div class="stat"><b>${best.p}</b><span>the score's pick</span></div>
    <div class="stat"><b>${fmt(best.sc)}</b><span>kcal/mol</span></div>
-   <div class="stat"><b class="${win?'ok':'bad'}">${fmt(best.rm)} Å</b><span>gerçek hata</span></div>`;
+   <div class="stat"><b class="${win?'ok':'bad'}">${fmt(best.rm)} Å</b><span>actual error</span></div>`;
   vd.innerHTML=win
-    ? `<span class="ok">Doğru poz bulundu.</span> Skor, ${best.p} yapısını seçti ve o pozun kristal pozdan sapması ${fmt(best.rm)} Å — 2 Å eşiğinin altında.`
-    : `<span class="bad">Yanlış poz, ama uyarı yok.</span> Skor ${fmt(best.sc)} kcal/mol: makul görünen bir değer. Gerçekte poz ${fmt(best.rm)} Å uzakta — ligandın boyu kadar. Gerçek bir projede bunu anlamanın yolu yok.`;
+    ? `<span class="ok">The correct pose was found.</span> The score picked ${best.p}, and that pose sits ${fmt(best.rm)} Å from the crystal pose — under the 2 Å threshold.`
+    : `<span class="bad">Wrong pose, and no warning.</span> The score is ${fmt(best.sc)} kcal/mol, a perfectly reasonable-looking value. The pose is actually ${fmt(best.rm)} Å away — about the length of the ligand. In a real project there is no way to tell.`;
   if(oracle<best.rm-0.05)
-    vd.innerHTML+=` <span style="color:var(--muted);font-weight:400">Kutudaki en iyi poz aslında ${fmt(oracle)} Å'daydı; skor onu seçmedi.</span>`;
+    vd.innerHTML+=` <span style="color:var(--muted);font-weight:400">The best pose in the box was actually at ${fmt(oracle)} Å; the score did not pick it.</span>`;
   // would dropping the chosen structure have done better?
   let alt=null;
   if(mem.length>1){const rest=mem.filter(p=>p!==best.p);
@@ -300,14 +297,14 @@ function ensemble(){
       if(!b2||sc<b2.sc)b2={p,sc,rm};});
     if(b2&&b2.rm<best.rm-1.0)alt=b2;}
   const circ=mem.some(p=>META[p].sirreal);
-  fl.innerHTML = alt?`<div class="flag"><strong>Bir yapı eklemek sonucu kötüleştirdi.</strong>
-    ${best.p} en iyi skoru aldı (${fmt(best.sc)} kcal/mol) ve seçildi, ama pozu ${fmt(best.rm)} Å yanlış.
-    ${best.p}'yi çıkarsaydın skor ${alt.p}'ye geçerdi ve sonuç <strong>${fmt(alt.rm)} Å</strong> olurdu.
-    Ensemble docking en iyi <em>skoru</em> seçer, en iyi <em>pozu</em> değil — daha iyi görünen bir yapı
-    eklemek seni geriye götürebilir.</div>` : (circ&&win?`<div class="flag"><strong>Dikkat — bu dairesel.</strong>
-    Seçtiğiniz kutuda SirReal2'nin zaten bağlı olduğu bir kristal var. Gerçek bir projede
-    ligandınızın bağlı yapısı elinizde olsaydı docking yapmanıza gerek kalmazdı. Ensemble'ı
-    kurtaran şey yapı sayısı değil, cebi zaten açık olan bir yapının içeride olması.</div>`:'');
+  fl.innerHTML = alt?`<div class="flag"><strong>Adding a structure made the result worse.</strong>
+    ${best.p} took the best score (${fmt(best.sc)} kcal/mol) and was picked, but its pose is ${fmt(best.rm)} Å wrong.
+    Drop ${best.p} and the score would move to ${alt.p}, giving <strong>${fmt(alt.rm)} Å</strong> instead.
+    Ensemble docking picks the best <em>score</em>, not the best <em>pose</em> — adding a structure that
+    looks better can set you back.</div>` : (circ&&win?`<div class="flag"><strong>Careful — this is circular.</strong>
+    Your box contains a crystal with SirReal2 already bound. In a real project, if you had the
+    bound structure of your ligand you would not need to dock at all. What rescues the ensemble
+    is not the number of structures but the presence of one whose pocket is already open.</div>`:'');
   tb.innerHTML=PIDS.filter(p=>ensPick.has(p)).map(p=>{const[sc,rm]=TOP[p][ensSeed];
     return `<tr class="${p===best.p?'hl':''}"><td><strong>${p}</strong></td>
     <td>${META[p].label}</td><td class="n">${fmt(sc)}</td>
@@ -367,13 +364,13 @@ function sweep(){
   document.getElementById('sweep-stats').innerHTML=`
    <div class="stat"><b class="ok">${fmt(med(holo,e))} Å</b><span>${holo} (holo)</span></div>
    ${apo.map(p=>`<div class="stat"><b class="bad">${fmt(med(p,e))} Å</b><span>${p} (apo)</span></div>`).join('')}
-   <div class="stat"><b>${fmt(cost,1)}×</b><span>exh 8'e göre süre</span></div>`;
+   <div class="stat"><b>${fmt(cost,1)}×</b><span>time vs exh 8</span></div>`;
   const d8=apo.map(p=>med(p,'8')-med(p,e));
   document.getElementById('sweep-verdict').innerHTML= e==='8'
-   ? 'Başlangıç noktası: Vina varsayılanı. Holo yapı zaten mükemmel, apo yapılar zaten 8–11 Å uzakta.'
-   : `Exhaustiveness 8'den ${e}'e çıktı, hesaplama süresi <strong>${fmt(cost,1)} kat</strong> arttı.
-      Apo yapılardaki değişim: ${d8.map(v=>fmt(v)).join(' Å ve ')} Å — ölçüm gürültüsü.
-      <span class="bad">Arama çabası bu sorunu çözmüyor.</span>`;
+   ? 'The starting point: Vina\'s default. The holo structure is already perfect, the apo ones already 8–11 Å away.'
+   : `Exhaustiveness went from 8 to ${e} and the computation took <strong>${fmt(cost,1)}× longer</strong>.
+      The change in the apo structures: ${d8.map(v=>fmt(v)).join(' Å and ')} Å — measurement noise.
+      <span class="bad">Search effort does not solve this problem.</span>`;
 }
 document.getElementById('exh').addEventListener('input',sweep);
 
@@ -385,20 +382,20 @@ document.getElementById('fit-btns').innerHTML=PIDS.map(p=>
 function pocketFit(){
   const f=FIT[fitPid], n=f.nearest.length;
   document.getElementById('fit-stats').innerHTML=`
-   <div class="stat"><b class="${f.hard?'bad':'ok'}">${f.hard}/${n}</b><span>çakışan atom (&lt;2,5 Å)</span></div>
-   <div class="stat"><b>${fmt(f.min)} Å</b><span>en kısa mesafe</span></div>
-   <div class="stat"><b class="${f.energy>0?'bad':'ok'}">${f.energy>0?'+':''}${fmt(f.energy,1)}</b><span>kristal pozun enerjisi</span></div>`;
+   <div class="stat"><b class="${f.hard?'bad':'ok'}">${f.hard}/${n}</b><span>clashing atoms (&lt;2.5 Å)</span></div>
+   <div class="stat"><b>${fmt(f.min)} Å</b><span>closest approach</span></div>
+   <div class="stat"><b class="${f.energy>0?'bad':'ok'}">${f.energy>0?'+':''}${fmt(f.energy,1)}</b><span>energy of the crystal pose</span></div>`;
   document.getElementById('fit-atoms').innerHTML=f.nearest.map(d=>{
     const c=d<2.5?'--warn':d<3.0?'--apo':'--other';
     return `<i style="background:${css(c)}" title="${fmt(d)} Å"></i>`}).join('');
   document.getElementById('fit-verdict').innerHTML = f.hard>5
-    ? `<span class="bad">Doğru poz buraya sığmıyor.</span> Ligandın ${n} ağır atomundan ${f.hard} tanesi
-       protein atomlarının içinde; en yakın temas ${fmt(f.min)} Å, yani atomlar fiilen üst üste.
-       Vina'nın bu poza verdiği enerji ${f.energy>0?'+':''}${fmt(f.energy,1)} kcal/mol — saf çakışma cezası.
-       Docking hata yapmadı: <strong>var olmayan bir cevabı aramaya gönderildi.</strong>`
-    : `<span class="ok">Doğru poz buraya sığıyor.</span> Hiçbir atom çakışmıyor, en yakın temas ${fmt(f.min)} Å
-       — normal bir van der Waals mesafesi. Vina kristal poza ${fmt(f.energy,1)} kcal/mol veriyor.
-       Bu yapıda aranan şey gerçekten orada.`;
+    ? `<span class="bad">The correct pose does not fit here.</span> ${f.hard} of the ligand's ${n} heavy atoms
+       sit inside protein atoms; the closest contact is ${fmt(f.min)} Å, which means the atoms effectively overlap.
+       Vina scores this pose at ${f.energy>0?'+':''}${fmt(f.energy,1)} kcal/mol — pure clash penalty.
+       The docking did not make a mistake: <strong>it was sent to look for an answer that is not there.</strong>`
+    : `<span class="ok">The correct pose fits here.</span> No atom clashes, and the closest contact is ${fmt(f.min)} Å
+       — an ordinary van der Waals distance. Vina gives the crystal pose ${fmt(f.energy,1)} kcal/mol.
+       In this structure, what is being searched for is really there.`;
 }
 document.getElementById('fit-btns').addEventListener('click',e=>{
   const b=e.target.closest('[data-fit]'); if(!b)return; fitPid=b.dataset.fit;
@@ -419,9 +416,9 @@ function funnel(){
     x.fillText(v,L-8,py(v)+4);}
   x.textAlign='center';
   for(let v=0;v<=14;v+=2){x.fillText(v,px(v),H-26);}
-  x.fillText('kristal pozdan sapma (Å)  —  sağa gittikçe daha yanlış',L+iw/2,H-8);
+  x.fillText('distance from the crystal pose (Å)  —  further right is more wrong',L+iw/2,H-8);
   x.save();x.translate(14,T+ih/2);x.rotate(-Math.PI/2);
-  x.fillText('Vina skoru (kcal/mol)',0,0);x.restore();
+  x.fillText('Vina score (kcal/mol)',0,0);x.restore();
   x.setLineDash([5,4]);x.strokeStyle=css('--ink');x.globalAlpha=.55;
   x.beginPath();x.moveTo(px(2),T);x.lineTo(px(2),T+ih);x.stroke();
   x.setLineDash([]);x.globalAlpha=1;
@@ -431,12 +428,12 @@ function funnel(){
       x.beginPath();x.arc(px(Math.min(rm,maxX)),py(sc),4,0,7);x.fill();});x.globalAlpha=1;});
   const good=[...shown].filter(p=>META[p].kind==='holo');
   document.getElementById('funnel-read').textContent = !shown.size
-    ? 'En az bir yapı seçin.'
+    ? 'Select at least one structure.'
     : good.length && shown.size>good.length
-      ? 'Mavi bulut sol alt köşeye iner: en iyi skorlar en doğru pozlarda. Sarı bulutta böyle bir eğim yok — bütün pozlar 8–12 Å\'da toplanmış ama skorları makul. Huninin kaybolması, skorun artık yol göstermediği anlamına geliyor.'
+      ? 'The blue cloud falls to the lower left: the best scores go with the most accurate poses. The yellow cloud has no such slope — every pose is bunched at 8–12 Å and yet the scores look reasonable. The funnel disappearing is what it looks like when the score stops guiding you.'
       : good.length
-        ? 'Huni görünür: skor düştükçe poz doğrulaşıyor. Docking\'in çalıştığı durum bu.'
-        : 'Huni yok. Bütün pozlar yanlış, ama skorları birbirine yakın ve makul görünüyor — hangisinin doğru olduğunu söyleyecek bir sinyal yok.';
+        ? 'The funnel is visible: as the score falls the pose gets more accurate. This is docking working.'
+        : 'No funnel. Every pose is wrong, but the scores are close together and look reasonable — there is no signal to tell you which one is right.';
 }
 document.getElementById('funnel-btns').addEventListener('click',e=>{
   const b=e.target.closest('[data-fn]'); if(!b)return; const p=b.dataset.fn;
@@ -459,12 +456,12 @@ function twoByTwo(){
       <td class="n" style="color:${ok?css('--other'):css('--warn')}">${fmt(r.med)} Å</td></tr>`;
   }).join('');
   document.getElementById('tbt-verdict').innerHTML=
-   `Sıralama çakışan atom sayısına göre, yani <strong>cebin ne kadar açık olduğuna</strong> göre —
-    ve docking sonucu bu sıralamayı takip ediyor. Ligandın varlığı etmiyor: ligandsız
-    <strong>9FDR 3,48 Å</strong>, ligandlı <strong>5MAT 9,67 Å</strong>.
-    <span class="bad">Ama cebin açık olması da yetmiyor.</span> 5MAT'ın cebi açık, yanlış şekilde açık —
-    ve çalışmanın <strong>en iyi skorunu</strong> veriyor (−12,45; doğru alıcı 4RMH bile −12,19).
-    Yani en tehlikeli alıcı, apaçık kapalı olan değil; makul görünen ama yanlış şekilli olandır.`;
+   `The ordering is by clashing atoms, that is by <strong>how open the pocket is</strong> —
+    and the docking result follows that ordering. Whether a ligand is bound does not: without one,
+    <strong>9FDR gives 3.48 Å</strong>; with one, <strong>5MAT gives 9.67 Å</strong>.
+    <span class="bad">But an open pocket is not enough either.</span> 5MAT's pocket is open, and open in the wrong shape —
+    and it produces the <strong>best score in the study</strong> (−12.45; even the correct receptor 4RMH only reaches −12.19).
+    The most dangerous receptor is not the obviously closed one; it is the one that looks plausible and is the wrong shape.`;
 }
 
 /* ---------- 6. pick a receptor ---------- */
@@ -496,7 +493,7 @@ function pickFig() {
   }
   x.textAlign = 'center';
   for (let v = 0; v <= 1; v += 0.2) x.fillText(v.toFixed(1).replace('.', ','), px(v), H - 26);
-  x.fillText('cebi açan ligandın SirReal2’ye Tanimoto benzerliği', L + iw / 2, H - 8);
+  x.fillText('Tanimoto similarity of the pocket-opening ligand to SirReal2', L + iw / 2, H - 8);
   x.setLineDash([5, 4]); x.strokeStyle = css('--ink'); x.globalAlpha = .55;
   x.beginPath(); x.moveTo(L, py(SUCCESS)); x.lineTo(W - R, py(SUCCESS)); x.stroke();
   x.setLineDash([]); x.globalAlpha = 1;
@@ -524,34 +521,34 @@ function pickFig() {
   });
   if (!revealed) {
     x.fillStyle = css('--muted'); x.textAlign = 'center';
-    x.fillText('sonuçlar gizli — bir yapı seç ve “Sonucu göster”e bas', L + iw / 2, T + ih / 2);
+    x.fillText('results hidden — pick a structure and press “Reveal the result”', L + iw / 2, T + ih / 2);
   }
 }
 
 function pickUpdate() {
   const st = document.getElementById('pick-stats'), vd = document.getElementById('pick-verdict');
-  if (!picked) { st.innerHTML = ''; vd.textContent = 'Soldaki listeden bir yapı seç.'; pickFig(); return; }
+  if (!picked) { st.innerHTML = ''; vd.textContent = 'Pick a structure from the list on the left.'; pickFig(); return; }
   const m = META[picked], rm = medOf(picked), sc = scoreOf(picked), ok = rm < SUCCESS;
   if (!revealed) {
-    st.innerHTML = `<div class="stat"><b>${picked}</b><span>seçtiğin yapı</span></div>
-      <div class="stat"><b>${fmt(m.tan)}</b><span>ligand benzerliği</span></div>
-      <div class="stat"><b>${m.res} Å</b><span>çözünürlük</span></div>`;
-    vd.innerHTML = 'Docking’den önce bilebileceklerin bunlar. “Sonucu göster”e bas.';
+    st.innerHTML = `<div class="stat"><b>${picked}</b><span>your pick</span></div>
+      <div class="stat"><b>${fmt(m.tan)}</b><span>ligand similarity</span></div>
+      <div class="stat"><b>${m.res} Å</b><span>resolution</span></div>`;
+    vd.innerHTML = 'This is everything you could know before docking. Press “Reveal the result”.';
   } else {
-    st.innerHTML = `<div class="stat"><b>${picked}</b><span>seçtiğin yapı</span></div>
-      <div class="stat"><b>${fmt(m.tan)}</b><span>ligand benzerliği</span></div>
+    st.innerHTML = `<div class="stat"><b>${picked}</b><span>your pick</span></div>
+      <div class="stat"><b>${fmt(m.tan)}</b><span>ligand similarity</span></div>
       <div class="stat"><b>${fmt(sc)}</b><span>kcal/mol</span></div>
-      <div class="stat"><b class="${ok ? 'ok' : 'bad'}">${fmt(rm)} Å</b><span>gerçek hata</span></div>`;
+      <div class="stat"><b class="${ok ? 'ok' : 'bad'}">${fmt(rm)} Å</b><span>actual error</span></div>`;
     vd.innerHTML = ok
-      ? `<span class="ok">İyi seçim.</span> Poz ${fmt(rm)} Å — 2 Å eşiğinin altında.
-         Benzerliği ${fmt(m.tan)} olan bu ligand, senin molekülüne uyan bir cep bırakmış.`
-      : `<span class="bad">Yanlış poz.</span> Poz ${fmt(rm)} Å uzakta, ama skor ${fmt(sc)} kcal/mol —
-         doğru sonuç veren yapılarınkinden ayırt edilemez. Benzerliği ${fmt(m.tan)} olan bu ligand,
-         cebi <em>açmış</em> ama senin molekülüne uymayan bir şekilde açmış.`;
+      ? `<span class="ok">Good choice.</span> The pose is ${fmt(rm)} Å — under the 2 Å threshold.
+         This ligand, at similarity ${fmt(m.tan)}, left behind a pocket that fits your molecule.`
+      : `<span class="bad">Wrong pose.</span> The pose is ${fmt(rm)} Å away, but the score is ${fmt(sc)} kcal/mol —
+         indistinguishable from the structures that got it right. This ligand, at similarity ${fmt(m.tan)},
+         did <em>open</em> the pocket, but opened it into a shape your molecule does not fit.`;
     const cut = PICKABLE.filter(p => medOf(p) < SUCCESS).map(p => META[p].tan);
-    vd.innerHTML += ` <span style="color:var(--muted);font-weight:400">Sekiz yapıda ayrım kusursuz:
-      benzerliği ${fmt(Math.min(...cut))} ve üstü olan beş yapının beşi de doğru, 0,24 ve altındaki
-      üçünün üçü de yanlış. Arada hiç yapı yok, yani eşiğin tam yeri belli değil.</span>`;
+    vd.innerHTML += ` <span style="color:var(--muted);font-weight:400">Across the eight structures the separation is clean:
+      all five at similarity ${fmt(Math.min(...cut))} and above are correct, and all three at 0.24 and below
+      are wrong. Nothing falls in between, so where the threshold actually sits is unknown.</span>`;
   }
   pickFig();
 }
